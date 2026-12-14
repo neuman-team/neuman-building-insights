@@ -1,0 +1,13 @@
+MLS #,Status,Project Name,Unit #,Floor,Beds,Baths,Sq Ft,List Price,Close Price,List Date,Close Date,DOM,ZIP
+FX-A1,Active,The Grande North,,21,2,2.0,1684,"$1,699,830",,02/24/2026,,,92101
+FX-A2,Active,The Grande South,,13,1,1.5,899,"$698,000",,02/23/2026,,,92101
+FX-A3,Active,The Grande South,,4,2,2.0,1447,"$1,149,900",,02/22/2026,,,92101
+FX-A4,Active,The Grande South,,18,2,2.0,1625,"$1,549,000",,01/21/2026,,,92101
+FX-S1,Closed,The Grande North,1205,,2,2.0,1325,"$1,225,000","$1,110,000",,09/05/2025,,92101
+FX-S2,Closed,The Grande North,3302,,2,2.0,1625,"$1,857,000","$1,857,000",,12/08/2025,,92101
+FX-S3,Closed,The Grande North,2002,,2,2.0,1624,"$1,599,000","$1,575,000",,01/05/2026,,92101
+FX-S4,Closed,The Grande South,1303,,1,1.5,899,"$698,800","$678,000",,10/17/2025,,92101
+FX-S5,Closed,The Grande South,2503,,1,1.5,899,"$699,000","$680,000",,11/07/2025,,92101
+FX-S6,Closed,The Grande South,1605,,2,2.0,1447,"$1,395,000","$1,300,000",,02/13/2026,,92101
+FX-S7,Closed,The Grande South,3402,,2,2.0,1215,"$1,145,900","$1,385,000",,02/13/2026,,92101
+FX-S8,Closed,The Grande South,2501,,2,2.0,1514,"$1,499,000","$1,450,000",,02/25/2026,,92101

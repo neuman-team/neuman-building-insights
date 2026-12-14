@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Building Insights | The Neuman Team</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">The Neuman Team</p>
+      <h1>Building insights</h1>
+      <p class="sub">Upload the 92101 MLS export (active + closed, last six months). Get a mailer-ready insight and tables for every building.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
+      <p class="drop-title">Drop the MLS export here, or <button id="pick" class="link">choose a file</button></p>
+      <p class="muted">CSV from the MLS. Your data is processed in this browser and is never uploaded anywhere.</p>
+      <p class="muted"><button id="sample" class="link">Try the sample (The Grande, from the February mailer)</button></p>
+    </section>
+
+    <section id="results" hidden>
+      <div id="summary" class="summary"></div>
+      <div id="notes"></div>
+
+      <div class="toolbar">
+        <input id="filter" type="search" placeholder="Filter buildings">
+        <button id="dl-csv" class="btn">Download insights CSV</button>
+        <button id="dl-json" class="btn">Download JSON</button>
+        <button id="copy-all" class="btn">Copy all insights</button>
+      </div>
+
+      <details class="panel" id="settings-panel">
+        <summary>Settings and column mapping</summary>
+        <div class="grid">
+          <label>As-of date <input id="asof" type="date"><small>Blank = latest date in the file</small></label>
+          <label>Window (months) <input id="months" type="number" min="1" max="24"></label>
+          <label>ZIP filter <input id="zip" type="text" placeholder="92101"></label>
+        </div>
+        <h4>Columns</h4>
+        <div id="mapping" class="grid"></div>
+      </details>
+
+      <details class="panel">
+        <summary>Building list (buildings.json)</summary>
+        <p class="muted">Add a building or split towers here. Anything missing still gets a card. Download the file and commit it to the repo so it sticks.</p>
+        <textarea id="cfg" rows="12" spellcheck="false"></textarea>
+        <div class="btns"><button id="cfg-apply" class="btn">Apply</button><button id="cfg-dl" class="btn">Download buildings.json</button></div>
+        <p id="cfg-err" class="warn"></p>
+      </details>
+
+      <div id="cards"></div>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
