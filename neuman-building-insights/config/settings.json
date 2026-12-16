@@ -1,0 +1,20 @@
+{
+  "zip": "92101",
+  "windowMonths": 6,
+  "mlsName": "CRMLS",
+  "thresholds": {
+    "minSales": 3,
+    "fullConfidenceSales": 6,
+    "negotiatingShare": 0.7,
+    "holdingFirmShare": 0.5,
+    "fastDom": 30,
+    "slowDom": 90,
+    "ppsfBand": 0.05,
+    "tightSupplyMonths": 4,
+    "looseSupplyMonths": 8,
+    "priceMismatchHigh": 1.15,
+    "priceMismatchLow": 0.7
+  },
+  "disclaimer": "Gregg Neuman, The Neuman Team and Berkshire Hathaway HomeServices California Properties (BHHSCP) are not in any way affiliated with {building} Owners Association, nor is this in any way an official advertisement or publication of {building}. © {year} All rights reserved. This representation is based on sales and data reported by multiple brokers/agents to the {mls} between {start} and {end}. Listings and sales may not be those of Berkshire Hathaway HomeServices California Properties (BHHSCP). The {mls} does not guarantee the accuracy of this data, which may not reflect all the real estate activity in the area. Berkshire Hathaway HomeServices and the Berkshire Hathaway HomeServices symbol are registered service marks of Columbia Insurance Company, a Berkshire Hathaway affiliate. This market report is not intended to solicit properties already listed for sale nor intended to cause a breach of an existing agency relationship.",
+  "disclaimerNote": "Reconstructed from the Grande mailer; replace with the compliance-approved wording if it differs."
+}

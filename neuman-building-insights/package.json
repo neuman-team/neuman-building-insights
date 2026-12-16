@@ -1,0 +1,12 @@
+{
+  "name": "neuman-building-insights",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Upload a 6-month 92101 MLS export (active + closed) and get a mailer-ready insight for every building.",
+  "scripts": {
+    "start": "npx --yes serve . -l 8080",
+    "test": "node --test test/*.test.mjs",
+    "generate": "node cli/generate.mjs"
+  }
+}

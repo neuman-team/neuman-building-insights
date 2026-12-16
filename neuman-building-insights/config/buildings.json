@@ -1,0 +1,23 @@
+{
+  "_help": "name = what the mailer calls the building. match = text found in the MLS project/subdivision name or street address (case-insensitive, whole words). members = separate towers shown in the table's Building column. Anything not listed still gets a card, grouped by the MLS project name or street address.",
+  "buildings": [
+    {
+      "name": "The Grande",
+      "members": [
+        { "label": "The Grande North", "match": ["grande north", "the grande north"] },
+        { "label": "The Grande South", "match": ["grande south", "the grande south"] }
+      ]
+    },
+    { "name": "Bayside", "match": ["bayside"] },
+    { "name": "Harbor Club", "match": ["harbor club"] },
+    { "name": "Pinnacle Marina Tower", "match": ["pinnacle marina", "pinnacle marina tower"] },
+    { "name": "Smart Corner", "match": ["smart corner"] },
+    { "name": "The Legend", "match": ["the legend", "legend"] },
+    { "name": "Renaissance", "match": ["renaissance"] },
+    { "name": "Aria", "match": ["aria"] },
+    { "name": "Discovery", "match": ["discovery"] },
+    { "name": "Park Row", "match": ["park row"] },
+    { "name": "Horizons", "match": ["horizons"] },
+    { "name": "Pacific Gate", "match": ["pacific gate"] }
+  ]
+}
