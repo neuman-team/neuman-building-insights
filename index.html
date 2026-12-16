@@ -78,6 +78,10 @@ tr.flagged td { background: var(--warn-bg) !important; }
 @media (max-width: 640px) { table { display: block; overflow-x: auto; } }
 @media print { .toolbar, .panel, .drop, .btns, .top { display: none; } body { background: #fff; } }
 
+.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; }
+.chk input { width: auto; }
+.unl { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+
 </style>
 </head>
 <body>
@@ -106,6 +110,7 @@ tr.flagged td { background: var(--warn-bg) !important; }
         <button id="dl-csv" class="btn">Download insights CSV</button>
         <button id="dl-json" class="btn">Download JSON</button>
         <button id="copy-all" class="btn">Copy all insights</button>
+        <label class="chk"><input type="checkbox" id="only-mine" checked> Only buildings in my list</label>
       </div>
 
       <details class="panel" id="settings-panel">
@@ -127,6 +132,7 @@ tr.flagged td { background: var(--warn-bg) !important; }
         <p id="cfg-err" class="warn"></p>
       </details>
 
+      <details class="panel" id="unlisted" hidden></details>
       <div id="cards"></div>
     </section>
   </main>
@@ -191,23 +197,25 @@ tr.flagged td { background: var(--warn-bg) !important; }
   var FIELDS = {
     mls: { label: "MLS #", aliases: ["mls", "mls number", "mls no", "listing id", "listing number", "ml number", "matrix unique id"] },
     status: { label: "Status", aliases: ["status", "standard status", "mls status", "listing status", "current status"] },
-    project: { label: "Building / project name", aliases: ["project name", "building name", "subdivision", "subdivision name", "complex", "complex name", "community", "development name", "condo name", "project"] },
-    address: { label: "Address", aliases: ["address", "full address", "street address", "property address", "address full", "full street address"] },
+    project: { label: "Building / project name", aliases: ["project name", "building name", "subdivision", "subdivision name", "complex", "complex name", "community", "development name", "condo name", "project", "complex park"] },
+    address: { label: "Address", aliases: ["address", "full address", "street address", "property address", "address full", "full street address", "flladd", "fll add"] },
     streetNumber: { label: "Street number", aliases: ["street number", "street num", "house number", "street no"] },
     streetName: { label: "Street name", aliases: ["street name"] },
     unit: { label: "Unit #", aliases: ["unit", "unit number", "unit no", "apt", "apartment number", "unit "] },
     floor: { label: "Floor", aliases: ["floor", "floor number", "floor no", "entry level", "unit level", "level", "floor of unit"] },
     zip: { label: "ZIP", aliases: ["zip", "zip code", "postal code", "postalcode"] },
+    fullBaths: { label: "Full baths", aliases: ["fb", "full baths", "full bathrooms", "bathrooms full"] },
+    halfBaths: { label: "Half baths", aliases: ["numhb", "hb", "half baths", "bathrooms half", "num half baths"] },
     beds: { label: "Beds", aliases: ["beds", "bedrooms", "bedrooms total", "bedroom", "br", "bd", "total bedrooms"] },
     baths: { label: "Baths", aliases: ["baths", "bathrooms", "bathrooms total", "bathrooms total integer", "total baths", "baths total", "ba", "bathroom"] },
-    sqft: { label: "Sq. ft.", aliases: ["sq ft", "sqft", "living area", "living area sqft", "building area total", "approx sq ft", "square feet", "total sqft", "sq footage", "approx living area"] },
-    listPrice: { label: "List price", aliases: ["list price", "current price", "lp", "listing price", "last list price"] },
+    sqft: { label: "Sq. ft.", aliases: ["sq ft", "sqft", "living area", "living area sqft", "building area total", "approx sq ft", "square feet", "total sqft", "sq footage", "approx living area", "estsf", "est sf", "est sq ft"] },
+    listPrice: { label: "List price", aliases: ["list price", "current price", "lp", "listing price", "last list price", "list price h"] },
     origListPrice: { label: "Original list price", aliases: ["original list price", "orig list price", "olp"] },
     closePrice: { label: "Sold price", aliases: ["close price", "sold price", "sale price", "closing price", "sp", "sold"] },
     listDate: { label: "List date", aliases: ["list date", "listing date", "listing contract date", "on market date", "list dt", "ld"] },
-    closeDate: { label: "Sold date", aliases: ["close date", "sold date", "closing date", "settlement date", "closed date", "sale date"] },
+    closeDate: { label: "Sold date", aliases: ["close date", "sold date", "closing date", "settlement date", "closed date", "sale date", "coedate", "coe date", "coe"] },
     dom: { label: "Days on market", aliases: ["dom", "days on market", "cdom", "cumulative days on market", "cumulative dom"] },
-    hoa: { label: "HOA fee (monthly)", aliases: ["hoa fee", "hoa dues", "association fee", "association fee amount", "monthly hoa", "hoa fees", "assoc fee", "hoa"] }
+    hoa: { label: "HOA fee (monthly)", aliases: ["hoa fee", "hoa dues", "association fee", "association fee amount", "monthly hoa", "hoa fees", "assoc fee", "hoa", "home owner fees", "homeowner fees"] }
   };
   function detectColumns(headers) {
     const normed = headers.map((h) => ({ h, n: norm(h) }));
@@ -315,7 +323,7 @@ tr.flagged td { background: var(--warn-bg) !important; }
         floor: floorCol ?? floorFromUnit(unit),
         zip: g(rec, "zip"),
         beds: num(g(rec, "beds")),
-        baths: num(g(rec, "baths")),
+        baths: num(g(rec, "baths")) ?? (num(g(rec, "fullBaths")) != null ? num(g(rec, "fullBaths")) + 0.5 * (num(g(rec, "halfBaths")) || 0) : null),
         sqft: num(g(rec, "sqft")),
         listPrice: money(g(rec, "listPrice")),
         origListPrice: money(g(rec, "origListPrice")),
@@ -670,7 +678,6 @@ tr.flagged td { background: var(--warn-bg) !important; }
       const chosen = candidates[0] || null;
       const flags = [...a, ...c].filter((l) => l.flags.length && included(l) && l.flags.some((f) => /Sold .* vs list|Missing sold/.test(f))).flatMap((l) => l.flags.filter((f) => /Sold .* vs list|Missing sold/.test(f)).map((f) => `Unit ${l.unit || l.floor || l.key}: ${f}`));
       if (stats.closedCount < th.minSales) flags.push(`Low sample: only ${stats.closedCount} sales in the window.`);
-      if (![...a, ...c].every((l) => l.mapped)) flags.push("Not in config/buildings.json yet (grouped by the MLS name or street).");
       return { name, active: a, closed: c, stats, candidates, chosen, flags, mapped: [...a, ...c].every((l) => l.mapped), names };
     });
     const empty = (config.buildings || []).map((b) => b.name).filter((n) => !groupNames.has(n));
@@ -809,7 +816,8 @@ tr.flagged td { background: var(--warn-bg) !important; }
     excluded: /* @__PURE__ */ new Set(),
     overrides: {},
     filter: "",
-    asOf: ""
+    asOf: "",
+    onlyMine: true
   };
   async function boot() {
     state.config = JSON.parse(JSON.stringify(buildings_default));
@@ -841,6 +849,21 @@ tr.flagged td { background: var(--warn-bg) !important; }
       reset();
       run();
     };
+    $("#only-mine").onchange = (e) => {
+      state.onlyMine = e.target.checked;
+      renderCards();
+    };
+    $("#unlisted").addEventListener("click", (e) => {
+      const n = e.target.dataset.add;
+      if (n == null) return;
+      state.config.buildings.push({ name: n, match: [n] });
+      $("#cfg").value = JSON.stringify(state.config, null, 2);
+      try {
+        localStorage.setItem("nbi.config", JSON.stringify(state.config));
+      } catch {
+      }
+      run();
+    });
     $("#filter").oninput = (e) => {
       state.filter = e.target.value.toLowerCase();
       renderCards();
@@ -922,7 +945,7 @@ ${t.body}`;
       ["Rows read", r.counts.rows],
       ["Closed in window", r.counts.closed],
       ["Active", r.counts.active],
-      ["Buildings", r.buildings.length],
+      ["My buildings / all", `${r.buildings.filter((b) => b.mapped).length} / ${r.buildings.length}`],
       ["Need review", flagged],
       ["Window", `${r.windowText.start} to ${r.windowText.end}`]
     ].map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join("");
@@ -955,7 +978,13 @@ ${t.body}`;
   function renderCards() {
     const r = state.result;
     if (!r) return;
-    const html = r.buildings.filter((b) => !state.filter || b.name.toLowerCase().includes(state.filter)).map((b) => {
+    const mine = r.buildings.filter((b) => b.mapped);
+    const pool = state.onlyMine && mine.length ? mine : r.buildings;
+    const other = r.buildings.filter((b) => !b.mapped).sort((a, b) => b.stats.closedCount - a.stats.closedCount);
+    const un = $("#unlisted");
+    un.hidden = !other.length;
+    un.innerHTML = `<summary>Buildings not in your list (${other.length}). Add the ones you mail.</summary>` + other.map((b) => `<div class="unl"><span>${esc(b.name)} <span class="muted">${b.stats.closedCount} sold, ${b.stats.activeCount} active</span></span><button class="btn ghost" data-add="${esc(b.name)}">Add</button></div>`).join("");
+    const html = pool.filter((b) => !state.filter || b.name.toLowerCase().includes(state.filter)).map((b) => {
       const t = current(b);
       const s = b.stats;
       const disc = disclaimerFor(state.settings, b.name, r.windowText);
