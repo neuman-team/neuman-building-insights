@@ -5,7 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Building Insights | The Neuman Team</title>
-  <link rel="stylesheet" href="styles.css">
+  <style>
+:root {
+  --ink: #16140f;
+  --ink-2: #3a3731;
+  --paper: #f7f4ed;
+  --card: #fffdf8;
+  --line: #ddd6c6;
+  --gold: #b48a2c;
+  --gold-soft: #f1e6c8;
+  --warn: #9a3412;
+  --warn-bg: #fdf0e6;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.45; }
+.top { background: var(--ink); color: var(--paper); padding: 28px max(20px, calc((100% - 1040px) / 2)); border-bottom: 3px solid var(--gold); }
+.top h1 { margin: 2px 0 6px; font-size: 30px; font-weight: 600; letter-spacing: -.01em; }
+.eyebrow { margin: 0; color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+.sub { margin: 0; color: #cfc8b8; max-width: 62ch; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+.muted { color: #6f6a5e; font-size: 14px; margin: 4px 0; }
+.link { background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; font: inherit; cursor: pointer; }
+.drop { border: 2px dashed var(--line); border-radius: 10px; padding: 44px 20px; text-align: center; background: var(--card); }
+.drop.over { border-color: var(--gold); background: var(--gold-soft); }
+.drop-title { font-size: 18px; margin: 0 0 6px; }
+.summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-width: 120px; }
+.stat b { display: block; font-size: 22px; font-weight: 600; }
+.stat span { font-size: 12px; color: #6f6a5e; text-transform: uppercase; letter-spacing: .06em; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.toolbar input[type=search] { flex: 1; min-width: 180px; }
+input, select, textarea { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; color: var(--ink); width: 100%; }
+textarea { resize: vertical; }
+.btn { font: inherit; background: var(--ink); color: var(--paper); border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer; }
+.btn:hover { background: var(--ink-2); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: var(--gold-soft); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.panel summary { cursor: pointer; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.grid label { font-size: 13px; color: var(--ink-2); display: block; }
+.grid small { display: block; color: #8b8576; }
+.note { background: var(--gold-soft); border-left: 3px solid var(--gold); padding: 8px 12px; margin: 6px 0; font-size: 14px; border-radius: 0 6px 6px 0; }
+.warn { color: var(--warn); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; overflow: hidden; }
+.card > header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--gold-soft); color: var(--ink-2); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.insight { padding: 16px 18px; }
+.insight .row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.insight .row label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6f6a5e; white-space: nowrap; }
+.headline { font-size: 22px; font-weight: 600; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; padding: 4px 0; background: transparent; }
+.body { border: 0; border-left: 3px solid var(--gold); border-radius: 0; background: #faf6ea; font-size: 16px; margin-top: 8px; }
+.lint { margin-top: 8px; }
+.lint .warn-item { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 6px 10px; margin: 4px 0; font-size: 14px; }
+.btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.card details { border-top: 1px solid var(--line); padding: 10px 18px; }
+.card details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 12px; }
+th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 6px 8px; }
+td { padding: 6px 8px; }
+tr:nth-child(even) td { background: #f6f2e8; }
+tr.off td { text-decoration: line-through; color: #a39d8e; }
+tr.flagged td { background: var(--warn-bg) !important; }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; font-size: 14px; }
+.facts div { background: #faf6ea; border-radius: 6px; padding: 8px 10px; }
+.facts b { display: block; font-size: 17px; }
+.disclaimer { font-size: 11px; color: #8b8576; }
+@media (max-width: 640px) { table { display: block; overflow-x: auto; } }
+@media print { .toolbar, .panel, .drop, .btns, .top { display: none; } body { background: #fff; } }
+
+</style>
 </head>
 <body>
   <header class="top">
@@ -57,6 +130,950 @@
       <div id="cards"></div>
     </section>
   </main>
-  <script type="module" src="app.js"></script>
+  <script>
+(() => {
+  // csv.js
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 65279) text = text.slice(1);
+    const firstLine = text.split(/\r?\n/, 1)[0] || "";
+    const delim = [",", "	", ";", "|"].map((d) => [d, firstLine.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else inQuotes = false;
+        } else field += c;
+      } else if (c === '"') inQuotes = true;
+      else if (c === delim) {
+        row.push(field);
+        field = "";
+      } else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field);
+        field = "";
+        rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) {
+      row.push(field);
+      rows.push(row);
+    }
+    const nonEmpty = rows.filter((r) => r.some((x) => x.trim() !== ""));
+    if (!nonEmpty.length) return { headers: [], records: [] };
+    const headers = nonEmpty[0].map((h) => h.trim());
+    const records = nonEmpty.slice(1).map((r, idx) => {
+      const o = { __row: idx + 2 };
+      headers.forEach((h, i) => {
+        o[h] = (r[i] ?? "").trim();
+      });
+      return o;
+    });
+    return { headers, records };
+  }
+  function toCSV(rows, columns) {
+    const esc2 = (v) => {
+      const s = v == null ? "" : String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    return [columns.join(","), ...rows.map((r) => columns.map((c) => esc2(r[c])).join(","))].join("\n");
+  }
+
+  // columns.js
+  var norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  var FIELDS = {
+    mls: { label: "MLS #", aliases: ["mls", "mls number", "mls no", "listing id", "listing number", "ml number", "matrix unique id"] },
+    status: { label: "Status", aliases: ["status", "standard status", "mls status", "listing status", "current status"] },
+    project: { label: "Building / project name", aliases: ["project name", "building name", "subdivision", "subdivision name", "complex", "complex name", "community", "development name", "condo name", "project"] },
+    address: { label: "Address", aliases: ["address", "full address", "street address", "property address", "address full", "full street address"] },
+    streetNumber: { label: "Street number", aliases: ["street number", "street num", "house number", "street no"] },
+    streetName: { label: "Street name", aliases: ["street name"] },
+    unit: { label: "Unit #", aliases: ["unit", "unit number", "unit no", "apt", "apartment number", "unit "] },
+    floor: { label: "Floor", aliases: ["floor", "floor number", "floor no", "entry level", "unit level", "level", "floor of unit"] },
+    zip: { label: "ZIP", aliases: ["zip", "zip code", "postal code", "postalcode"] },
+    beds: { label: "Beds", aliases: ["beds", "bedrooms", "bedrooms total", "bedroom", "br", "bd", "total bedrooms"] },
+    baths: { label: "Baths", aliases: ["baths", "bathrooms", "bathrooms total", "bathrooms total integer", "total baths", "baths total", "ba", "bathroom"] },
+    sqft: { label: "Sq. ft.", aliases: ["sq ft", "sqft", "living area", "living area sqft", "building area total", "approx sq ft", "square feet", "total sqft", "sq footage", "approx living area"] },
+    listPrice: { label: "List price", aliases: ["list price", "current price", "lp", "listing price", "last list price"] },
+    origListPrice: { label: "Original list price", aliases: ["original list price", "orig list price", "olp"] },
+    closePrice: { label: "Sold price", aliases: ["close price", "sold price", "sale price", "closing price", "sp", "sold"] },
+    listDate: { label: "List date", aliases: ["list date", "listing date", "listing contract date", "on market date", "list dt", "ld"] },
+    closeDate: { label: "Sold date", aliases: ["close date", "sold date", "closing date", "settlement date", "closed date", "sale date"] },
+    dom: { label: "Days on market", aliases: ["dom", "days on market", "cdom", "cumulative days on market", "cumulative dom"] },
+    hoa: { label: "HOA fee (monthly)", aliases: ["hoa fee", "hoa dues", "association fee", "association fee amount", "monthly hoa", "hoa fees", "assoc fee", "hoa"] }
+  };
+  function detectColumns(headers) {
+    const normed = headers.map((h) => ({ h, n: norm(h) }));
+    const used = /* @__PURE__ */ new Set();
+    const mapping = {};
+    for (const [field, { aliases }] of Object.entries(FIELDS)) {
+      let hit = null;
+      for (const a of aliases) {
+        hit = normed.find((x) => !used.has(x.h) && x.n === norm(a));
+        if (hit) break;
+      }
+      if (!hit) {
+        for (const a of aliases.filter((a2) => a2.length >= 6)) {
+          hit = normed.find((x) => !used.has(x.h) && x.n.startsWith(norm(a) + " "));
+          if (hit) break;
+        }
+      }
+      if (hit) {
+        mapping[field] = hit.h;
+        used.add(hit.h);
+      }
+    }
+    return mapping;
+  }
+  function missingEssentials(mapping) {
+    const need = ["status", "listPrice"];
+    const missing = need.filter((f) => !mapping[f]).map((f) => FIELDS[f].label);
+    if (!mapping.project && !mapping.address && !(mapping.streetNumber && mapping.streetName)) {
+      missing.push("Building name or Address");
+    }
+    if (!mapping.closePrice) missing.push("Sold price");
+    if (!mapping.closeDate) missing.push("Sold date");
+    return missing;
+  }
+
+  // normalize.js
+  var money = (s) => {
+    if (s == null || s === "") return null;
+    const n = parseFloat(String(s).replace(/[$,\s]/g, ""));
+    return Number.isFinite(n) ? n : null;
+  };
+  var num = (s) => {
+    if (s == null || s === "") return null;
+    const n = parseFloat(String(s).replace(/[,\s]/g, ""));
+    return Number.isFinite(n) ? n : null;
+  };
+  function parseDate(s) {
+    if (!s) return null;
+    s = String(s).trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (m) {
+      let y = +m[3];
+      if (y < 100) y += 2e3;
+      return new Date(Date.UTC(y, +m[1] - 1, +m[2]));
+    }
+    return null;
+  }
+  var fmtDate = (d) => {
+    if (!d) return "";
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())}/${String(d.getUTCFullYear()).slice(2)}`;
+  };
+  function addMonths(d, n) {
+    const r = new Date(d.getTime());
+    r.setUTCMonth(r.getUTCMonth() + n);
+    return r;
+  }
+  var daysBetween = (a, b) => Math.round((b - a) / 864e5);
+  function statusClass(raw) {
+    const s = String(raw || "").toLowerCase();
+    if (/closed|sold/.test(s)) return "closed";
+    if (/under contract|pending|contingent|hold|backup|kick|withdrawn|cancel|expired|delete/.test(s)) return "other";
+    if (/active|new|back on market|coming soon/.test(s)) return "active";
+    return "other";
+  }
+  function floorFromUnit(unit) {
+    const m = String(unit || "").match(/^(?:[A-Za-z]{0,2})?0*(\d{3,4})$/);
+    if (!m) return null;
+    return Math.floor(parseInt(m[1], 10) / 100);
+  }
+  function streetOf(address) {
+    return String(address || "").split(",")[0].replace(/\s*(#|unit|apt|ste|suite)\s*[\w-]+.*$/i, "").trim();
+  }
+  function normalizeRecords(records, mapping) {
+    const g = (rec, f) => mapping[f] ? rec[mapping[f]] : "";
+    return records.map((rec) => {
+      const address = g(rec, "address") || [g(rec, "streetNumber"), g(rec, "streetName")].filter(Boolean).join(" ");
+      const unitFromAddr = (String(g(rec, "address")).match(/(?:#|unit|apt|ste)\s*([A-Za-z0-9-]+)/i) || [])[1];
+      const unit = g(rec, "unit") || unitFromAddr || "";
+      const floorCol = num(g(rec, "floor"));
+      const listDate = parseDate(g(rec, "listDate"));
+      const closeDate = parseDate(g(rec, "closeDate"));
+      const l = {
+        key: g(rec, "mls") || `row${rec.__row}`,
+        row: rec.__row,
+        mls: g(rec, "mls"),
+        rawStatus: g(rec, "status"),
+        cls: statusClass(g(rec, "status")),
+        project: g(rec, "project"),
+        address,
+        street: streetOf(address),
+        unit,
+        floor: floorCol ?? floorFromUnit(unit),
+        zip: g(rec, "zip"),
+        beds: num(g(rec, "beds")),
+        baths: num(g(rec, "baths")),
+        sqft: num(g(rec, "sqft")),
+        listPrice: money(g(rec, "listPrice")),
+        origListPrice: money(g(rec, "origListPrice")),
+        closePrice: money(g(rec, "closePrice")),
+        listDate,
+        closeDate,
+        dom: num(g(rec, "dom")),
+        hoa: money(g(rec, "hoa")),
+        flags: []
+      };
+      if (l.dom == null && listDate && closeDate) l.dom = daysBetween(listDate, closeDate);
+      return l;
+    });
+  }
+
+  // buildings.js
+  var norm2 = (s) => ` ${String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+  function assignBuildings(listings, config) {
+    const rules = [];
+    for (const b of config.buildings || []) {
+      if (b.members?.length) {
+        for (const m of b.members) for (const p of m.match || [m.label]) rules.push({ group: b.name, label: m.label, p: norm2(p) });
+      } else {
+        for (const p of b.match || [b.name]) rules.push({ group: b.name, label: b.name, p: norm2(p) });
+      }
+    }
+    rules.sort((a, b) => b.p.length - a.p.length);
+    for (const l of listings) {
+      const hay = norm2(`${l.project} ${l.address}`);
+      const rule = rules.find((r) => hay.includes(r.p));
+      if (rule) {
+        l.group = rule.group;
+        l.label = rule.label;
+        l.mapped = true;
+      } else {
+        const raw = l.project || l.street || "Unknown building";
+        l.group = raw;
+        l.label = raw;
+        l.mapped = false;
+      }
+    }
+    return listings;
+  }
+  function allBuildingNames(config) {
+    const out = /* @__PURE__ */ new Set();
+    for (const b of config.buildings || []) {
+      out.add(b.name);
+      for (const m of b.members || []) out.add(m.label);
+      for (const p of b.match || []) if (p.length > 3) out.add(p);
+    }
+    return [...out];
+  }
+
+  // stats.js
+  var median = (arr) => {
+    const v = arr.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+    if (!v.length) return null;
+    const m = v.length >> 1;
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  };
+  function computeStats(active, closed, windowMonths) {
+    const compared = closed.filter((l) => l.listPrice > 0 && l.closePrice > 0);
+    const below = compared.filter((l) => l.closePrice < l.listPrice).length;
+    const above = compared.filter((l) => l.closePrice > l.listPrice).length;
+    const at = compared.length - below - above;
+    const ppsfClosed = closed.filter((l) => l.sqft > 0 && l.closePrice > 0).map((l) => l.closePrice / l.sqft);
+    const ppsfActive = active.filter((l) => l.sqft > 0 && l.listPrice > 0).map((l) => l.listPrice / l.sqft);
+    const closePrices = closed.map((l) => l.closePrice).filter((x) => x > 0);
+    const doms = closed.map((l) => l.dom).filter((x) => Number.isFinite(x) && x >= 0);
+    return {
+      activeCount: active.length,
+      closedCount: closed.length,
+      compared: compared.length,
+      below,
+      at,
+      above,
+      medianSaleToList: median(compared.map((l) => l.closePrice / l.listPrice)),
+      medianDom: median(doms),
+      domSample: doms.length,
+      medianPpsf: median(ppsfClosed),
+      ppsfSample: ppsfClosed.length,
+      activeMedianPpsf: median(ppsfActive),
+      medianClose: median(closePrices),
+      minClose: closePrices.length ? Math.min(...closePrices) : null,
+      maxClose: closePrices.length ? Math.max(...closePrices) : null,
+      activeMedianList: median(active.map((l) => l.listPrice).filter((x) => x > 0)),
+      medianHoa: median([...closed, ...active].map((l) => l.hoa)),
+      monthsOfSupply: closed.length ? active.length / (closed.length / windowMonths) : null,
+      windowMonths
+    };
+  }
+
+  // insights.js
+  var WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty"
+  ];
+  var numberWord = (n) => Number.isInteger(n) && n >= 0 && n <= 20 ? WORDS[n] : String(n);
+  var wordToNumber = (w) => {
+    const i = WORDS.indexOf(String(w).toLowerCase());
+    return i >= 0 ? i : /^\d+$/.test(w) ? +w : null;
+  };
+  var cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  var usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  var pl = (n, one, many) => n === 1 ? one : many;
+  function availability(n) {
+    if (n === 0) return "no residences currently available";
+    return `${numberWord(n)} ${pl(n, "residence", "residences")} currently available`;
+  }
+  var CLOSER = "thoughtful pricing remains an important consideration for owners contemplating a sale.";
+  function buildCandidates({ name, stats: s, bench, settings }) {
+    const th = settings.thresholds;
+    const period = `${numberWord(s.windowMonths)} months`;
+    const avail = availability(s.activeCount);
+    const sample = (n) => Math.min(1, n / th.fullConfidenceSales);
+    const out = [];
+    if (s.compared >= th.minSales) {
+      const n = s.compared;
+      const belowShare = s.below / n;
+      const atAbove = s.at + s.above;
+      const atAboveShare = atAbove / n;
+      const homes = s.below === n ? `All ${numberWord(n)}` : `${cap(numberWord(s.below))} of the ${numberWord(n)}`;
+      if (belowShare >= th.negotiatingShare) {
+        out.push({
+          kind: "negotiation",
+          angle: "Buyers are negotiating",
+          headline: "Buyers are negotiating.",
+          body: `${homes} homes sold at ${name} over the past ${period} closed below asking price. With ${avail}, ${CLOSER}`,
+          score: (0.75 + (belowShare - th.negotiatingShare) * 0.5) * sample(n)
+        });
+      } else if (atAboveShare >= th.holdingFirmShare) {
+        out.push({
+          kind: "negotiation",
+          angle: "Sellers are holding firm",
+          headline: "Sellers are holding firm.",
+          body: `${cap(numberWord(atAbove))} of the ${numberWord(n)} homes sold at ${name} over the past ${period} closed at or above asking price. With ${avail}, accurate pricing from the start remains the key to a strong result.`,
+          score: (0.7 + (atAboveShare - th.holdingFirmShare) * 0.5) * sample(n)
+        });
+      } else {
+        const pct = (s.medianSaleToList * 100).toFixed(1);
+        out.push({
+          kind: "negotiation",
+          angle: "Pricing is meeting the market",
+          headline: "Pricing is meeting the market.",
+          body: `Homes sold at ${name} over the past ${period} closed at a median of ${pct}% of asking price, with ${numberWord(s.below)} of ${numberWord(n)} closing below list. With ${avail}, ${CLOSER}`,
+          score: 0.3 * sample(n)
+        });
+      }
+    }
+    if (s.domSample >= th.minSales && s.medianDom != null) {
+      const d = Math.round(s.medianDom);
+      const common = `Homes sold at ${name} over the past ${period} spent a median of ${d} ${pl(d, "day", "days")} on the market. With ${avail}, `;
+      if (d <= th.fastDom) {
+        out.push({
+          kind: "speed",
+          angle: "Homes are moving quickly",
+          headline: "Homes are moving quickly.",
+          body: `${common}pricing and presentation from day one matter.`,
+          score: Math.min(0.95, 0.6 + (th.fastDom - d) / 75) * sample(s.domSample)
+        });
+      } else if (d >= th.slowDom) {
+        out.push({
+          kind: "speed",
+          angle: "Patience is part of the process",
+          headline: "Patience is part of the process.",
+          body: `${common}${CLOSER}`,
+          score: Math.min(0.85, 0.55 + (d - th.slowDom) / 300) * sample(s.domSample)
+        });
+      } else {
+        out.push({
+          kind: "speed",
+          angle: "A steady pace",
+          headline: "A steady pace.",
+          body: `${common}${CLOSER}`,
+          score: 0.25 * sample(s.domSample)
+        });
+      }
+    }
+    if (s.ppsfSample >= th.minSales && s.medianPpsf && bench?.medianPpsf) {
+      const diff = s.medianPpsf / bench.medianPpsf - 1;
+      const pct = Math.round(Math.abs(diff) * 100);
+      let headline, rel;
+      if (diff > th.ppsfBand) {
+        headline = "Above the downtown median.";
+        rel = `about ${pct}% above`;
+      } else if (diff < -th.ppsfBand) {
+        headline = "Below the downtown median.";
+        rel = `about ${pct}% below`;
+      } else {
+        headline = "In line with downtown.";
+        rel = "in line with";
+      }
+      out.push({
+        kind: "ppsf",
+        angle: "Price per square foot vs. downtown",
+        headline,
+        body: `Homes sold at ${name} over the past ${period} closed at a median of ${usd(s.medianPpsf)} per square foot, ${rel} the ${usd(bench.medianPpsf)} median across downtown 92101. With ${avail}, ${CLOSER}`,
+        score: (Math.min(1, Math.abs(diff) / 0.25) * 0.75 + 0.1) * sample(s.ppsfSample)
+      });
+    }
+    if (s.closedCount >= 1 && s.monthsOfSupply != null) {
+      const m = s.monthsOfSupply;
+      const mTxt = m < 10 ? m.toFixed(1) : String(Math.round(m));
+      let headline, score;
+      if (m < th.tightSupplyMonths) {
+        headline = "Supply is tight.";
+        score = 0.5 + (th.tightSupplyMonths - m) / 10;
+      } else if (m > th.looseSupplyMonths) {
+        headline = "Choices are plentiful.";
+        score = 0.5 + Math.min(0.2, (m - th.looseSupplyMonths) / 20);
+      } else {
+        headline = "Supply is balanced.";
+        score = 0.3;
+      }
+      out.push({
+        kind: "supply",
+        angle: "Months of supply",
+        headline,
+        body: `${cap(avail)} at ${name}, against ${numberWord(s.closedCount)} ${pl(s.closedCount, "sale", "sales")} over the past ${period}. At the recent pace, that is roughly ${mTxt} months of supply.`,
+        score: Math.min(0.7, score) * sample(s.closedCount)
+      });
+    }
+    if (s.closedCount >= th.minSales && s.minClose && s.maxClose && s.minClose !== s.maxClose) {
+      out.push({
+        kind: "range",
+        angle: "Range of recent sales",
+        headline: "The range of values.",
+        body: `Recent sales at ${name} ranged from ${usd(s.minClose)} to ${usd(s.maxClose)}, with a median of ${usd(s.medianClose)}. With ${avail}, ${CLOSER}`,
+        score: 0.3 * sample(s.closedCount)
+      });
+    }
+    if (s.closedCount < th.minSales) {
+      const body = s.closedCount === 0 ? `No homes sold at ${name} over the past ${period}. With ${avail}, ${CLOSER}` : `Only ${numberWord(s.closedCount)} ${pl(s.closedCount, "home", "homes")} sold at ${name} over the past ${period}. With ${avail}, ${CLOSER}`;
+      out.push({
+        kind: "quiet",
+        angle: "A quiet stretch",
+        headline: "A quiet stretch.",
+        body,
+        score: 0.9,
+        lowSample: true
+      });
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+  function lintText(text, { ownName, allNames, stats }) {
+    const warnings = [];
+    const t = String(text || "");
+    const own = ownName.toLowerCase();
+    for (const other of allNames) {
+      const o = other.toLowerCase();
+      if (o === own || own.includes(o) || o.includes(own)) continue;
+      const re = new RegExp(`\\b${o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+      if (re.test(t)) warnings.push(`Mentions "${other}" but this mailer is for ${ownName}.`);
+    }
+    if (/undefined|NaN|null|\{\w+\}/.test(t)) warnings.push("Contains a blank or placeholder value.");
+    const m = t.match(/\b(all|\w+) (?:of the )?(\w+) homes? (?:sold|that sold)[^.]*?closed (below|at or above) asking/i);
+    if (m && stats) {
+      const claimedTotal = wordToNumber(m[2]);
+      const claimedCount = m[1].toLowerCase() === "all" ? claimedTotal : wordToNumber(m[1]);
+      const actual = m[3].toLowerCase() === "below" ? stats.below : stats.at + stats.above;
+      if (claimedTotal != null && claimedCount != null && (claimedCount !== actual || claimedTotal !== stats.compared)) {
+        warnings.push(`Text says ${numberWord(claimedCount)} of ${numberWord(claimedTotal)} closed ${m[3].toLowerCase()} asking, but the data shows ${numberWord(actual)} of ${numberWord(stats.compared)}.`);
+      }
+    }
+    const act = t.match(/with (no|\w+) residences? currently available/i);
+    if (act && stats) {
+      const claimed = act[1].toLowerCase() === "no" ? 0 : wordToNumber(act[1]);
+      if (claimed != null && claimed !== stats.activeCount) {
+        warnings.push(`Text says ${numberWord(claimed)} residences available, but the upload has ${numberWord(stats.activeCount)} active.`);
+      }
+    }
+    return warnings;
+  }
+
+  // pipeline.js
+  function runPipeline(text, options) {
+    const { config, settings } = options;
+    const excluded = options.excluded || /* @__PURE__ */ new Set();
+    const { headers, records } = parseCSV(text);
+    const mapping = { ...detectColumns(headers), ...options.mapping || {} };
+    const missing = missingEssentials(mapping);
+    const notes = [];
+    let listings = normalizeRecords(records, mapping);
+    if (settings.zip && mapping.zip) {
+      const before = listings.length;
+      listings = listings.filter((l) => String(l.zip).startsWith(settings.zip));
+      if (before !== listings.length) notes.push(`Dropped ${before - listings.length} rows outside ZIP ${settings.zip}.`);
+    }
+    const seen = /* @__PURE__ */ new Set();
+    listings = listings.filter((l) => {
+      if (!l.mls) return true;
+      const k = `${l.mls}|${l.cls}`;
+      if (seen.has(k)) {
+        notes.push(`Duplicate MLS # ${l.mls} ignored.`);
+        return false;
+      }
+      seen.add(k);
+      return true;
+    });
+    const dates = listings.flatMap((l) => [l.closeDate, l.listDate]).filter(Boolean);
+    const asOf = options.asOf ? parseDate(options.asOf) : dates.length ? new Date(Math.max(...dates)) : /* @__PURE__ */ new Date();
+    const windowMonths = settings.windowMonths;
+    const windowStart = addMonths(asOf, -windowMonths);
+    const active = listings.filter((l) => l.cls === "active");
+    const closedAll = listings.filter((l) => l.cls === "closed");
+    const closed = closedAll.filter((l) => l.closeDate && l.closeDate >= windowStart && l.closeDate <= asOf);
+    const outside = closedAll.length - closed.length;
+    if (outside) notes.push(`${outside} closed rows fall outside the ${windowMonths}-month window (or have no sold date) and were ignored.`);
+    const otherStatus = listings.filter((l) => l.cls === "other").length;
+    if (otherStatus) notes.push(`${otherStatus} rows with Pending / Contingent / other statuses were ignored.`);
+    const th = settings.thresholds;
+    for (const l of [...active, ...closed]) {
+      if (l.cls === "closed" && l.listPrice > 0 && l.closePrice > 0) {
+        const r = l.closePrice / l.listPrice;
+        if (r > th.priceMismatchHigh || r < th.priceMismatchLow) {
+          l.flags.push(`Sold ${usd(l.closePrice)} vs list ${usd(l.listPrice)} (${(r * 100).toFixed(0)}% of list). Check for a typo in either price.`);
+        }
+      }
+      if (l.cls === "closed" && !(l.closePrice > 0)) l.flags.push("Missing sold price.");
+      if (!(l.listPrice > 0)) l.flags.push("Missing list price.");
+      if (!(l.sqft > 0)) l.flags.push("Missing square footage.");
+    }
+    assignBuildings([...active, ...closed], config);
+    const included = (l) => !excluded.has(l.key);
+    const names = allBuildingNames(config);
+    const groupNames = new Set([...active, ...closed].map((l) => l.group));
+    const bench = computeStats(active.filter(included), closed.filter(included), windowMonths);
+    const buildings = [...groupNames].sort((a, b) => a.localeCompare(b)).map((name) => {
+      const a = active.filter((l) => l.group === name);
+      const c = closed.filter((l) => l.group === name);
+      const stats = computeStats(a.filter(included), c.filter(included), windowMonths);
+      const candidates = buildCandidates({ name, stats, bench, settings });
+      const chosen = candidates[0] || null;
+      const flags = [...a, ...c].filter((l) => l.flags.length && included(l) && l.flags.some((f) => /Sold .* vs list|Missing sold/.test(f))).flatMap((l) => l.flags.filter((f) => /Sold .* vs list|Missing sold/.test(f)).map((f) => `Unit ${l.unit || l.floor || l.key}: ${f}`));
+      if (stats.closedCount < th.minSales) flags.push(`Low sample: only ${stats.closedCount} sales in the window.`);
+      if (![...a, ...c].every((l) => l.mapped)) flags.push("Not in config/buildings.json yet (grouped by the MLS name or street).");
+      return { name, active: a, closed: c, stats, candidates, chosen, flags, mapped: [...a, ...c].every((l) => l.mapped), names };
+    });
+    const empty = (config.buildings || []).map((b) => b.name).filter((n) => !groupNames.has(n));
+    const windowText = { start: fmtDate(windowStart), end: fmtDate(asOf) };
+    return {
+      headers,
+      mapping,
+      missing,
+      notes,
+      asOf,
+      windowStart,
+      windowText,
+      buildings,
+      empty,
+      bench,
+      counts: { rows: records.length, active: active.length, closed: closed.length }
+    };
+  }
+  function disclaimerFor(settings, building, windowText, firstSale) {
+    return settings.disclaimer.replaceAll("{building}", building).replaceAll("{mls}", settings.mlsName).replaceAll("{year}", String((/* @__PURE__ */ new Date()).getFullYear())).replaceAll("{start}", firstSale || windowText.start).replaceAll("{end}", windowText.end);
+  }
+  var f1 = (n) => n == null ? "" : Number(n).toFixed(1);
+  var int = (n) => n == null ? "" : Math.round(n).toLocaleString("en-US");
+  var ACTIVE_COLS = ["Building", "Floor", "Beds", "Baths", "Est. Sq. Feet", "List Price", "List Date"];
+  var SOLD_COLS = ["Building", "Floor", "Beds", "Baths", "Est. Sq. Feet", "List Price", "Sold Price", "Sold Date"];
+  function activeRows(b, excluded = /* @__PURE__ */ new Set()) {
+    return b.active.filter((l) => !excluded.has(l.key)).sort((x, y) => (y.listDate || 0) - (x.listDate || 0)).map((l) => ({
+      key: l.key,
+      Building: l.label,
+      Floor: l.floor ?? "",
+      Beds: l.beds ?? "",
+      Baths: f1(l.baths),
+      "Est. Sq. Feet": int(l.sqft),
+      "List Price": l.listPrice ? usd(l.listPrice) : "",
+      "List Date": fmtDate(l.listDate),
+      flags: l.flags
+    }));
+  }
+  function soldRows(b) {
+    return [...b.closed].sort((x, y) => x.label.localeCompare(y.label) || x.closeDate - y.closeDate).map((l) => ({
+      key: l.key,
+      Building: l.label,
+      Floor: l.floor ?? "",
+      Beds: l.beds ?? "",
+      Baths: f1(l.baths),
+      "Est. Sq. Feet": int(l.sqft),
+      "List Price": l.listPrice ? usd(l.listPrice) : "",
+      "Sold Price": l.closePrice ? usd(l.closePrice) : "",
+      "Sold Date": fmtDate(l.closeDate),
+      flags: l.flags
+    }));
+  }
+  var rowsToTSV = (rows, cols) => [cols.join("	"), ...rows.map((r) => cols.map((c) => r[c]).join("	"))].join("\n");
+  var SUMMARY_COLS = ["Building", "Headline", "Body", "Angle", "Sales (window)", "Active", "Closed below ask", "Median DOM", "Median $/SF", "Window", "Flags"];
+  function summaryRows(result, overrides = {}) {
+    return result.buildings.map((b) => {
+      const o = overrides[b.name] || {};
+      const c = o.kind && b.candidates.find((x) => x.kind === o.kind) || b.chosen;
+      return {
+        Building: b.name,
+        Headline: o.headline ?? c?.headline ?? "",
+        Body: o.body ?? c?.body ?? "",
+        Angle: c?.angle ?? "",
+        "Sales (window)": b.stats.closedCount,
+        Active: b.stats.activeCount,
+        "Closed below ask": b.stats.compared ? `${b.stats.below}/${b.stats.compared}` : "",
+        "Median DOM": b.stats.medianDom != null ? Math.round(b.stats.medianDom) : "",
+        "Median $/SF": b.stats.medianPpsf ? Math.round(b.stats.medianPpsf) : "",
+        Window: `${result.windowText.start} - ${result.windowText.end}`,
+        Flags: b.flags.join(" | ")
+      };
+    });
+  }
+  var summaryCSV = (result, overrides) => toCSV(summaryRows(result, overrides), SUMMARY_COLS);
+
+  // buildings.json
+  var buildings_default = {
+    _help: "name = what the mailer calls the building. match = text found in the MLS project/subdivision name or street address (case-insensitive, whole words). members = separate towers shown in the table's Building column. Anything not listed still gets a card, grouped by the MLS project name or street address.",
+    buildings: [
+      {
+        name: "The Grande",
+        members: [
+          { label: "The Grande North", match: ["grande north", "the grande north"] },
+          { label: "The Grande South", match: ["grande south", "the grande south"] }
+        ]
+      },
+      { name: "Bayside", match: ["bayside"] },
+      { name: "Harbor Club", match: ["harbor club"] },
+      { name: "Pinnacle Marina Tower", match: ["pinnacle marina", "pinnacle marina tower"] },
+      { name: "Smart Corner", match: ["smart corner"] },
+      { name: "The Legend", match: ["the legend", "legend"] },
+      { name: "Renaissance", match: ["renaissance"] },
+      { name: "Aria", match: ["aria"] },
+      { name: "Discovery", match: ["discovery"] },
+      { name: "Park Row", match: ["park row"] },
+      { name: "Horizons", match: ["horizons"] },
+      { name: "Pacific Gate", match: ["pacific gate"] }
+    ]
+  };
+
+  // settings.json
+  var settings_default = {
+    zip: "92101",
+    windowMonths: 6,
+    mlsName: "CRMLS",
+    thresholds: {
+      minSales: 3,
+      fullConfidenceSales: 6,
+      negotiatingShare: 0.7,
+      holdingFirmShare: 0.5,
+      fastDom: 30,
+      slowDom: 90,
+      ppsfBand: 0.05,
+      tightSupplyMonths: 4,
+      looseSupplyMonths: 8,
+      priceMismatchHigh: 1.15,
+      priceMismatchLow: 0.7
+    },
+    disclaimer: "Gregg Neuman, The Neuman Team and Berkshire Hathaway HomeServices California Properties (BHHSCP) are not in any way affiliated with {building} Owners Association, nor is this in any way an official advertisement or publication of {building}. \xA9 {year} All rights reserved. This representation is based on sales and data reported by multiple brokers/agents to the {mls} between {start} and {end}. Listings and sales may not be those of Berkshire Hathaway HomeServices California Properties (BHHSCP). The {mls} does not guarantee the accuracy of this data, which may not reflect all the real estate activity in the area. Berkshire Hathaway HomeServices and the Berkshire Hathaway HomeServices symbol are registered service marks of Columbia Insurance Company, a Berkshire Hathaway affiliate. This market report is not intended to solicit properties already listed for sale nor intended to cause a breach of an existing agency relationship.",
+    disclaimerNote: "Reconstructed from the Grande mailer; replace with the compliance-approved wording if it differs."
+  };
+
+  // grande-fixture.csv
+  var grande_fixture_default = 'MLS #,Status,Project Name,Unit #,Floor,Beds,Baths,Sq Ft,List Price,Close Price,List Date,Close Date,DOM,ZIP\nFX-A1,Active,The Grande North,,21,2,2.0,1684,"$1,699,830",,02/24/2026,,,92101\nFX-A2,Active,The Grande South,,13,1,1.5,899,"$698,000",,02/23/2026,,,92101\nFX-A3,Active,The Grande South,,4,2,2.0,1447,"$1,149,900",,02/22/2026,,,92101\nFX-A4,Active,The Grande South,,18,2,2.0,1625,"$1,549,000",,01/21/2026,,,92101\nFX-S1,Closed,The Grande North,1205,,2,2.0,1325,"$1,225,000","$1,110,000",,09/05/2025,,92101\nFX-S2,Closed,The Grande North,3302,,2,2.0,1625,"$1,857,000","$1,857,000",,12/08/2025,,92101\nFX-S3,Closed,The Grande North,2002,,2,2.0,1624,"$1,599,000","$1,575,000",,01/05/2026,,92101\nFX-S4,Closed,The Grande South,1303,,1,1.5,899,"$698,800","$678,000",,10/17/2025,,92101\nFX-S5,Closed,The Grande South,2503,,1,1.5,899,"$699,000","$680,000",,11/07/2025,,92101\nFX-S6,Closed,The Grande South,1605,,2,2.0,1447,"$1,395,000","$1,300,000",,02/13/2026,,92101\nFX-S7,Closed,The Grande South,3402,,2,2.0,1215,"$1,145,900","$1,385,000",,02/13/2026,,92101\nFX-S8,Closed,The Grande South,2501,,2,2.0,1514,"$1,499,000","$1,450,000",,02/25/2026,,92101\n';
+
+  // entry.js
+  var $ = (s) => document.querySelector(s);
+  var esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var state = {
+    text: "",
+    fileName: "",
+    config: null,
+    settings: null,
+    result: null,
+    mappingOverride: {},
+    excluded: /* @__PURE__ */ new Set(),
+    overrides: {},
+    filter: "",
+    asOf: ""
+  };
+  async function boot() {
+    state.config = JSON.parse(JSON.stringify(buildings_default));
+    state.settings = JSON.parse(JSON.stringify(settings_default));
+    try {
+      const saved = JSON.parse(localStorage.getItem("nbi.config") || "null");
+      if (saved?.buildings) state.config = saved;
+    } catch {
+    }
+    $("#cfg").value = JSON.stringify(state.config, null, 2);
+    $("#months").value = state.settings.windowMonths;
+    $("#zip").value = state.settings.zip;
+    const drop = $("#drop");
+    $("#pick").onclick = () => $("#file").click();
+    $("#file").onchange = (e) => e.target.files[0] && load(e.target.files[0]);
+    drop.ondragover = (e) => {
+      e.preventDefault();
+      drop.classList.add("over");
+    };
+    drop.ondragleave = () => drop.classList.remove("over");
+    drop.ondrop = (e) => {
+      e.preventDefault();
+      drop.classList.remove("over");
+      e.dataTransfer.files[0] && load(e.dataTransfer.files[0]);
+    };
+    $("#sample").onclick = async () => {
+      state.text = grande_fixture_default;
+      state.fileName = "grande-fixture.csv";
+      reset();
+      run();
+    };
+    $("#filter").oninput = (e) => {
+      state.filter = e.target.value.toLowerCase();
+      renderCards();
+    };
+    $("#asof").onchange = (e) => {
+      state.asOf = e.target.value;
+      run();
+    };
+    $("#months").onchange = (e) => {
+      state.settings.windowMonths = +e.target.value || 6;
+      run();
+    };
+    $("#zip").onchange = (e) => {
+      state.settings.zip = e.target.value.trim();
+      run();
+    };
+    $("#dl-csv").onclick = () => download("building-insights.csv", summaryCSV(state.result, state.overrides), "text/csv");
+    $("#dl-json").onclick = () => download("building-insights.json", JSON.stringify(summaryRows(state.result, state.overrides), null, 2), "application/json");
+    $("#copy-all").onclick = () => copy(state.result.buildings.map((b) => {
+      const t = current(b);
+      return `${b.name}
+${t.headline}
+${t.body}`;
+    }).join("\n\n"), $("#copy-all"));
+    $("#cfg-apply").onclick = () => {
+      try {
+        const c = JSON.parse($("#cfg").value);
+        if (!Array.isArray(c.buildings)) throw new Error('Needs a "buildings" array.');
+        state.config = c;
+        $("#cfg-err").textContent = "";
+        try {
+          localStorage.setItem("nbi.config", JSON.stringify(c));
+        } catch {
+        }
+        if (state.text) run();
+      } catch (e) {
+        $("#cfg-err").textContent = "Invalid JSON: " + e.message;
+      }
+    };
+    $("#cfg-dl").onclick = () => download("buildings.json", $("#cfg").value, "application/json");
+    $("#cards").addEventListener("click", onCardClick);
+    $("#cards").addEventListener("input", onCardInput);
+    $("#cards").addEventListener("change", onCardChange);
+  }
+  function reset() {
+    state.excluded = /* @__PURE__ */ new Set();
+    state.overrides = {};
+    state.mappingOverride = {};
+  }
+  async function load(file) {
+    state.text = await file.text();
+    state.fileName = file.name;
+    reset();
+    run();
+  }
+  function run() {
+    try {
+      state.result = runPipeline(state.text, {
+        config: state.config,
+        settings: state.settings,
+        mapping: state.mappingOverride,
+        asOf: state.asOf || void 0,
+        excluded: state.excluded
+      });
+    } catch (e) {
+      $("#results").hidden = false;
+      $("#summary").innerHTML = `<div class="note warn">Could not read that file: ${esc(e.message)}</div>`;
+      return;
+    }
+    $("#results").hidden = false;
+    renderSummary();
+    renderMapping();
+    renderCards();
+  }
+  function renderSummary() {
+    const r = state.result;
+    const flagged = r.buildings.filter((b) => b.flags.length).length;
+    $("#summary").innerHTML = [
+      ["Rows read", r.counts.rows],
+      ["Closed in window", r.counts.closed],
+      ["Active", r.counts.active],
+      ["Buildings", r.buildings.length],
+      ["Need review", flagged],
+      ["Window", `${r.windowText.start} to ${r.windowText.end}`]
+    ].map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join("");
+    const notes = [];
+    if (r.missing.length) notes.push(`<div class="note warn">Couldn't find a column for: ${esc(r.missing.join(", "))}. Set it under Settings and column mapping.</div>`);
+    r.notes.forEach((n) => notes.push(`<div class="note">${esc(n)}</div>`));
+    if (r.empty.length) notes.push(`<div class="note">No activity this window for: ${esc(r.empty.join(", "))}.</div>`);
+    $("#notes").innerHTML = notes.join("");
+  }
+  function renderMapping() {
+    const r = state.result;
+    $("#mapping").innerHTML = Object.entries(FIELDS).map(([f, { label }]) => `
+    <label>${label}<select data-map="${f}"><option value="">(none)</option>
+      ${r.headers.map((h) => `<option ${r.mapping[f] === h ? "selected" : ""}>${esc(h)}</option>`).join("")}
+    </select></label>`).join("");
+    $("#mapping").onchange = (e) => {
+      const f = e.target.dataset.map;
+      if (!f) return;
+      state.mappingOverride[f] = e.target.value || void 0;
+      if (!e.target.value) delete state.mappingOverride[f];
+      run();
+    };
+  }
+  function current(b) {
+    const o = state.overrides[b.name] || {};
+    const cand = o.kind ? b.candidates.find((c) => c.kind === o.kind) : b.chosen;
+    const base = cand || b.chosen || { headline: "", body: "" };
+    return { headline: o.headline ?? base.headline, body: o.body ?? base.body, kind: cand?.kind };
+  }
+  function renderCards() {
+    const r = state.result;
+    if (!r) return;
+    const html = r.buildings.filter((b) => !state.filter || b.name.toLowerCase().includes(state.filter)).map((b) => {
+      const t = current(b);
+      const s = b.stats;
+      const disc = disclaimerFor(state.settings, b.name, r.windowText);
+      const arows = activeRows(b, state.excluded);
+      const srows = soldRows(b);
+      const tbl = (rows, cols) => `<table><thead><tr><th></th>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((x) => `<tr class="${state.excluded.has(x.key) ? "off" : ""} ${x.flags.some((f) => /vs list/.test(f)) ? "flagged" : ""}" title="${esc(x.flags.join(" "))}">
+        <td><input type="checkbox" data-excl="${esc(x.key)}" ${state.excluded.has(x.key) ? "" : "checked"} title="Include in stats"></td>
+        ${cols.map((c) => `<td>${esc(x[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      return `<article class="card" data-b="${esc(b.name)}">
+      <header><h3>${esc(b.name)}</h3><div class="chips">
+        <span class="chip">${s.closedCount} sold</span><span class="chip">${s.activeCount} active</span>
+        ${s.compared ? `<span class="chip">${s.below}/${s.compared} below ask</span>` : ""}
+        ${b.flags.length ? `<span class="chip warn">${b.flags.length} to review</span>` : ""}
+      </div></header>
+      <div class="insight">
+        <div class="row"><label>Angle</label>
+          <select data-angle>${b.candidates.map((c) => `<option value="${c.kind}" ${c.kind === t.kind ? "selected" : ""}>${esc(c.angle)}</option>`).join("")}</select></div>
+        <input class="headline" data-headline value="${esc(t.headline)}" aria-label="Headline">
+        <textarea class="body" data-body rows="3" aria-label="Insight text">${esc(t.body)}</textarea>
+        <div class="lint" data-lint>${lintHtml(b, t)}</div>
+        <div class="btns">
+          <button class="btn" data-act="copy-insight">Copy insight</button>
+          <button class="btn ghost" data-act="copy-tables">Copy tables</button>
+          <button class="btn ghost" data-act="copy-all">Copy full block</button>
+        </div>
+      </div>
+      <details><summary>Supporting numbers</summary><div class="facts">
+        ${fact("Median sold price", s.medianClose && usd(s.medianClose))}
+        ${fact("Median % of list", s.medianSaleToList && (s.medianSaleToList * 100).toFixed(1) + "%")}
+        ${fact("Median days on market", s.medianDom != null && Math.round(s.medianDom))}
+        ${fact("Median $/SF (sold)", s.medianPpsf && usd(s.medianPpsf))}
+        ${fact("Downtown median $/SF", r.bench.medianPpsf && usd(r.bench.medianPpsf))}
+        ${fact("Months of supply", s.monthsOfSupply != null && s.monthsOfSupply.toFixed(1))}
+        ${fact("Sold below / at / above", s.compared ? `${s.below} / ${s.at} / ${s.above}` : "")}
+      </div></details>
+      <details open><summary>Active (${arows.length}) and sold (${srows.length}). Untick a row to leave it out of the stats.</summary>
+        <h4>Active</h4>${tbl(arows, ACTIVE_COLS)}<h4>Sold</h4>${tbl(srows, SOLD_COLS)}
+        <p class="disclaimer">${esc(disc)}</p></details>
+    </article>`;
+    });
+    $("#cards").innerHTML = html.join("") || '<p class="muted">No buildings match.</p>';
+  }
+  var fact = (k, v) => v ? `<div><b>${esc(v)}</b>${k}</div>` : "";
+  function lintHtml(b, t) {
+    const items = [...b.flags, ...lintText(`${t.headline} ${t.body}`, { ownName: b.name, allNames: b.names, stats: b.stats })];
+    return items.map((w) => `<div class="warn-item">${esc(w)}</div>`).join("");
+  }
+  var bOf = (el) => state.result.buildings.find((x) => x.name === el.closest(".card").dataset.b);
+  function onCardInput(e) {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const b = bOf(e.target);
+    const o = state.overrides[b.name] ||= {};
+    if (e.target.matches("[data-headline]")) o.headline = e.target.value;
+    if (e.target.matches("[data-body]")) o.body = e.target.value;
+    const t = { headline: card.querySelector("[data-headline]").value, body: card.querySelector("[data-body]").value };
+    card.querySelector("[data-lint]").innerHTML = lintHtml(b, t);
+  }
+  function onCardChange(e) {
+    if (e.target.matches("[data-angle]")) {
+      const b = bOf(e.target);
+      state.overrides[b.name] = { kind: e.target.value };
+      renderCards();
+    }
+    if (e.target.matches("[data-excl]")) {
+      const k = e.target.dataset.excl;
+      e.target.checked ? state.excluded.delete(k) : state.excluded.add(k);
+      run();
+    }
+  }
+  function onCardClick(e) {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const b = bOf(btn);
+    const t = current(b);
+    const r = state.result;
+    const tables = `ACTIVE
+${rowsToTSV(activeRows(b, state.excluded), ACTIVE_COLS)}
+
+SOLD
+${rowsToTSV(soldRows(b), SOLD_COLS)}`;
+    const act = btn.dataset.act;
+    if (act === "copy-insight") copy(`${t.headline}
+${t.body}`, btn);
+    if (act === "copy-tables") copy(tables, btn);
+    if (act === "copy-all") copy(`${t.headline}
+${t.body}
+
+${tables}
+
+${disclaimerFor(state.settings, b.name, r.windowText)}`, btn);
+  }
+  async function copy(text, btn) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => btn.textContent = old, 1200);
+  }
+  function download(name, text, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1e3);
+  }
+  boot();
+})();
+
+</script>
 </body>
 </html>
