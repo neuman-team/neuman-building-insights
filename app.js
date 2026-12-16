@@ -12,8 +12,8 @@ const state = {
 
 async function boot() {
   [state.config, state.settings] = await Promise.all([
-    fetch('config/buildings.json').then((r) => r.json()),
-    fetch('config/settings.json').then((r) => r.json()),
+    fetch('buildings.json').then((r) => r.json()),
+    fetch('settings.json').then((r) => r.json()),
   ]);
   try {
     const saved = JSON.parse(localStorage.getItem('nbi.config') || 'null');
@@ -30,7 +30,7 @@ async function boot() {
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer.files[0] && load(e.dataTransfer.files[0]); };
   $('#sample').onclick = async () => {
-    state.text = await fetch('sample/grande-fixture.csv').then((r) => r.text());
+    state.text = await fetch('grande-fixture.csv').then((r) => r.text());
     state.fileName = 'grande-fixture.csv';
     reset(); run();
   };
