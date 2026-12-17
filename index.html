@@ -352,7 +352,7 @@ tr.flagged td { background: var(--warn-bg) !important; }
     }
     rules.sort((a, b) => b.p.length - a.p.length);
     for (const l of listings) {
-      const hay = norm2(`${l.project} ${l.address}`);
+      const hay = norm2(l.project || l.address);
       const rule = rules.find((r) => hay.includes(r.p));
       if (rule) {
         l.group = rule.group;
@@ -755,26 +755,540 @@ tr.flagged td { background: var(--warn-bg) !important; }
 
   // buildings.json
   var buildings_default = {
-    _help: "name = what the mailer calls the building. match = text found in the MLS project/subdivision name or street address (case-insensitive, whole words). members = separate towers shown in the table's Building column. Anything not listed still gets a card, grouped by the MLS project name or street address.",
+    version: 2,
+    _help: "name = what the mailer calls the building. match = text found in the MLS Complex/Park name (case-insensitive, whole words; falls back to the address only when Complex/Park is blank). members = separate towers shown in the table's Building column. Buildings not listed still get a card under 'not in your list'.",
     buildings: [
       {
-        name: "The Grande",
-        members: [
-          { label: "The Grande North", match: ["grande north", "the grande north"] },
-          { label: "The Grande South", match: ["grande south", "the grande south"] }
+        name: "Bayside",
+        neighborhood: "Columbia",
+        match: [
+          "bayside"
         ]
       },
-      { name: "Bayside", match: ["bayside"] },
-      { name: "Harbor Club", match: ["harbor club"] },
-      { name: "Pinnacle Marina Tower", match: ["pinnacle marina", "pinnacle marina tower"] },
-      { name: "Smart Corner", match: ["smart corner"] },
-      { name: "The Legend", match: ["the legend", "legend"] },
-      { name: "Renaissance", match: ["renaissance"] },
-      { name: "Aria", match: ["aria"] },
-      { name: "Discovery", match: ["discovery"] },
-      { name: "Park Row", match: ["park row"] },
-      { name: "Horizons", match: ["horizons"] },
-      { name: "Pacific Gate", match: ["pacific gate"] }
+      {
+        name: "Electra",
+        neighborhood: "Columbia",
+        match: [
+          "electra"
+        ]
+      },
+      {
+        name: "Pacific Gate",
+        neighborhood: "Columbia",
+        match: [
+          "pacific gate"
+        ]
+      },
+      {
+        name: "Sapphire Tower",
+        neighborhood: "Columbia",
+        match: [
+          "sapphire tower"
+        ]
+      },
+      {
+        name: "Savina",
+        neighborhood: "Columbia",
+        match: [
+          "savina"
+        ]
+      },
+      {
+        name: "The Grande",
+        neighborhood: "Columbia",
+        members: [
+          {
+            label: "The Grande North",
+            match: [
+              "grande north",
+              "the grande north"
+            ]
+          },
+          {
+            label: "The Grande South",
+            match: [
+              "grande south",
+              "the grande south"
+            ]
+          }
+        ]
+      },
+      {
+        name: "Treo",
+        neighborhood: "Columbia",
+        match: [
+          "treo"
+        ]
+      },
+      {
+        name: "Aloft",
+        neighborhood: "Cortez Hill",
+        match: [
+          "aloft"
+        ]
+      },
+      {
+        name: "Aria",
+        neighborhood: "Cortez Hill",
+        match: [
+          "aria"
+        ]
+      },
+      {
+        name: "Beech Tower",
+        neighborhood: "Cortez Hill",
+        match: [
+          "beech tower"
+        ]
+      },
+      {
+        name: "CityMark",
+        neighborhood: "Cortez Hill",
+        match: [
+          "citymark",
+          "city mark"
+        ]
+      },
+      {
+        name: "Cortez Blu",
+        neighborhood: "Cortez Hill",
+        match: [
+          "cortez blu"
+        ]
+      },
+      {
+        name: "Discovery",
+        neighborhood: "Cortez Hill",
+        match: [
+          "discovery"
+        ]
+      },
+      {
+        name: "El Cortez",
+        neighborhood: "Cortez Hill",
+        match: [
+          "el cortez"
+        ]
+      },
+      {
+        name: "Park @ 10th",
+        neighborhood: "Cortez Hill",
+        match: [
+          "park 10th",
+          "park at 10th",
+          "park 10"
+        ]
+      },
+      {
+        name: "Park View",
+        neighborhood: "Cortez Hill",
+        match: [
+          "park view"
+        ]
+      },
+      {
+        name: "Solara Lofts",
+        neighborhood: "Cortez Hill",
+        match: [
+          "solara lofts",
+          "solara"
+        ]
+      },
+      {
+        name: "Soleil Court",
+        neighborhood: "Cortez Hill",
+        match: [
+          "soleil court",
+          "soleil"
+        ]
+      },
+      {
+        name: "Symphony Terrace",
+        neighborhood: "Cortez Hill",
+        match: [
+          "symphony terrace"
+        ]
+      },
+      {
+        name: "The Mills",
+        neighborhood: "Cortez Hill",
+        match: [
+          "the mills"
+        ]
+      },
+      {
+        name: "Alta",
+        neighborhood: "East Village",
+        match: [
+          "alta"
+        ]
+      },
+      {
+        name: "Andia",
+        neighborhood: "East Village",
+        match: [
+          "andia"
+        ]
+      },
+      {
+        name: "Diamond Terrace",
+        neighborhood: "East Village",
+        match: [
+          "diamond terrace"
+        ]
+      },
+      {
+        name: "Element",
+        neighborhood: "East Village",
+        match: [
+          "element"
+        ]
+      },
+      {
+        name: "Fahrenheit",
+        neighborhood: "East Village",
+        match: [
+          "fahrenheit"
+        ]
+      },
+      {
+        name: "Icon",
+        neighborhood: "East Village",
+        match: [
+          "icon"
+        ]
+      },
+      {
+        name: "M2i",
+        neighborhood: "East Village",
+        match: [
+          "m2i"
+        ]
+      },
+      {
+        name: "Metrome",
+        neighborhood: "East Village",
+        match: [
+          "metrome"
+        ]
+      },
+      {
+        name: "Nexus",
+        neighborhood: "East Village",
+        match: [
+          "nexus"
+        ]
+      },
+      {
+        name: "Park Blvd East",
+        neighborhood: "East Village",
+        match: [
+          "park blvd east",
+          "park boulevard east",
+          "park bl east"
+        ]
+      },
+      {
+        name: "Park Blvd West",
+        neighborhood: "East Village",
+        match: [
+          "park blvd west",
+          "park boulevard west",
+          "park bl west"
+        ]
+      },
+      {
+        name: "Park Terrace",
+        neighborhood: "East Village",
+        match: [
+          "park terrace"
+        ]
+      },
+      {
+        name: "Parkloft",
+        neighborhood: "East Village",
+        match: [
+          "parkloft",
+          "park loft"
+        ]
+      },
+      {
+        name: "Smart Corner",
+        neighborhood: "East Village",
+        match: [
+          "smart corner"
+        ]
+      },
+      {
+        name: "The Legend",
+        neighborhood: "East Village",
+        match: [
+          "the legend",
+          "legend"
+        ]
+      },
+      {
+        name: "The Lofts @ 777",
+        neighborhood: "East Village",
+        match: [
+          "lofts 777",
+          "lofts at 777",
+          "777 lofts"
+        ]
+      },
+      {
+        name: "The Mark",
+        neighborhood: "East Village",
+        match: [
+          "the mark"
+        ]
+      },
+      {
+        name: "The Metropolitan",
+        neighborhood: "East Village",
+        match: [
+          "the metropolitan",
+          "metropolitan"
+        ]
+      },
+      {
+        name: "Union Square",
+        neighborhood: "East Village",
+        match: [
+          "union square"
+        ]
+      },
+      {
+        name: "Gaslamp City Square",
+        neighborhood: "Gaslamp Quarter",
+        match: [
+          "gaslamp city square",
+          "city square"
+        ]
+      },
+      {
+        name: "Samuel Fox Lofts",
+        neighborhood: "Gaslamp Quarter",
+        match: [
+          "samuel fox"
+        ]
+      },
+      {
+        name: "Trellis",
+        neighborhood: "Gaslamp Quarter",
+        match: [
+          "trellis"
+        ]
+      },
+      {
+        name: "350 West Ash",
+        neighborhood: "Little Italy",
+        match: [
+          "350 west ash",
+          "350 w ash"
+        ]
+      },
+      {
+        name: "Acqua Vista",
+        neighborhood: "Little Italy",
+        match: [
+          "acqua vista"
+        ]
+      },
+      {
+        name: "Aperture",
+        neighborhood: "Little Italy",
+        match: [
+          "aperture"
+        ]
+      },
+      {
+        name: "Bella Via",
+        neighborhood: "Little Italy",
+        match: [
+          "bella via"
+        ]
+      },
+      {
+        name: "Breeza",
+        neighborhood: "Little Italy",
+        match: [
+          "breeza"
+        ]
+      },
+      {
+        name: "Doma",
+        neighborhood: "Little Italy",
+        match: [
+          "doma"
+        ]
+      },
+      {
+        name: "Hawthorn Place",
+        neighborhood: "Little Italy",
+        match: [
+          "hawthorn place"
+        ]
+      },
+      {
+        name: "La Vita",
+        neighborhood: "Little Italy",
+        match: [
+          "la vita"
+        ]
+      },
+      {
+        name: "Palermo",
+        neighborhood: "Little Italy",
+        match: [
+          "palermo"
+        ]
+      },
+      {
+        name: "Porta d'Italia",
+        neighborhood: "Little Italy",
+        match: [
+          "porta d italia",
+          "porta italia"
+        ]
+      },
+      {
+        name: "Portico",
+        neighborhood: "Little Italy",
+        match: [
+          "portico"
+        ]
+      },
+      {
+        name: "Porto Siena",
+        neighborhood: "Little Italy",
+        match: [
+          "porto siena"
+        ]
+      },
+      {
+        name: "Village Walk",
+        neighborhood: "Little Italy",
+        match: [
+          "village walk"
+        ]
+      },
+      {
+        name: "235 on Market",
+        neighborhood: "Marina District",
+        match: [
+          "235 on market",
+          "235 market"
+        ]
+      },
+      {
+        name: "Atria",
+        neighborhood: "Marina District",
+        match: [
+          "atria"
+        ]
+      },
+      {
+        name: "City Walk",
+        neighborhood: "Marina District",
+        match: [
+          "city walk",
+          "citywalk"
+        ]
+      },
+      {
+        name: "CityFront Terrace",
+        neighborhood: "Marina District",
+        match: [
+          "cityfront terrace",
+          "city front terrace"
+        ]
+      },
+      {
+        name: "Columbia Place",
+        neighborhood: "Marina District",
+        match: [
+          "columbia place"
+        ]
+      },
+      {
+        name: "Crown Bay",
+        neighborhood: "Marina District",
+        match: [
+          "crown bay"
+        ]
+      },
+      {
+        name: "Harbor Club",
+        neighborhood: "Marina District",
+        match: [
+          "harbor club"
+        ]
+      },
+      {
+        name: "Horizons",
+        neighborhood: "Marina District",
+        match: [
+          "horizons"
+        ]
+      },
+      {
+        name: "Marina Park",
+        neighborhood: "Marina District",
+        match: [
+          "marina park"
+        ]
+      },
+      {
+        name: "Meridian",
+        neighborhood: "Marina District",
+        match: [
+          "meridian"
+        ]
+      },
+      {
+        name: "Pacific Terrace",
+        neighborhood: "Marina District",
+        match: [
+          "pacific terrace"
+        ]
+      },
+      {
+        name: "Park Place",
+        neighborhood: "Marina District",
+        match: [
+          "park place"
+        ]
+      },
+      {
+        name: "Park Row",
+        neighborhood: "Marina District",
+        match: [
+          "park row"
+        ]
+      },
+      {
+        name: "Pinnacle",
+        neighborhood: "Marina District",
+        match: [
+          "pinnacle",
+          "pinnacle marina"
+        ]
+      },
+      {
+        name: "Renaissance",
+        neighborhood: "Marina District",
+        match: [
+          "renaissance"
+        ]
+      },
+      {
+        name: "Watermark",
+        neighborhood: "Marina District",
+        match: [
+          "watermark"
+        ]
+      }
     ]
   };
 
@@ -824,7 +1338,10 @@ tr.flagged td { background: var(--warn-bg) !important; }
     state.settings = JSON.parse(JSON.stringify(settings_default));
     try {
       const saved = JSON.parse(localStorage.getItem("nbi.config") || "null");
-      if (saved?.buildings) state.config = saved;
+      if (saved?.buildings) {
+        const have = new Set(state.config.buildings.map((b) => b.name.toLowerCase()));
+        state.config.buildings.push(...saved.buildings.filter((b) => !have.has(b.name.toLowerCase())));
+      }
     } catch {
     }
     $("#cfg").value = JSON.stringify(state.config, null, 2);
